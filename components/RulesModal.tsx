@@ -92,7 +92,7 @@ export default function RulesModal() {
                 {/* Placeholder for rules - will be filled in later */}
                 <div className="rounded-lg border-2 border-gray-200 bg-gray-50 p-4">
                   <p className="text-center text-gray-500 italic">
-                    Rules will be added here...
+                  The challenges can be completed individually or together, depending on the task. When you reach ten points, you can make anyone in the group take a drink or a shot. If you fail to complete a challenge or lose, you must take as many shots as the number of points you have.
                   </p>
                 </div>
               </div>
