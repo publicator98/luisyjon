@@ -68,17 +68,8 @@ export default function NotionData() {
 
   // Calculate total points for completed items (anyone in "Completed by")
   const totalPoints = useMemo(() => data.reduce((sum, page) => {
-    const points = getPropertyValue(page.properties, 'Points');
-    const completedBy = getPropertyValue(page.properties, 'Completed by');
-    
-    // If "Completed by" has any value, it's completed
-    const isCompleted = completedBy && completedBy.toString().trim() !== '';
-    
-    if (isCompleted && points) {
-      return sum + (typeof points === 'number' ? points : parseInt(points) || 0);
-    }
-    return sum;
-  }, 0), [data]);
+    return luisPoints + jonPoints;
+  }, 0), [luisPoints, jonPoints]);
 
   // Debug: Log all "Completed by" values to see what we're getting
   useEffect(() => {
@@ -91,9 +82,6 @@ export default function NotionData() {
         const isCompleted = completedBy && completedBy.toString().trim() !== '';
         console.log('Task:', task, '| Completed by:', completedBy, '| Is Completed:', isCompleted, '| Points:', points);
       });
-      console.log('Jon Points:', jonPoints);
-      console.log('Luis Points:', luisPoints);
-      console.log('Total Points:', totalPoints);
     }
   }, [data, luisPoints, jonPoints, totalPoints]);
 
